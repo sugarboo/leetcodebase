@@ -1,4 +1,8 @@
 export function findCenter(edges: number[][]): number {
+  return findCenter2(edges)
+}
+
+function findCenter1(edges: number[][]): number {
   const n = edges.length
   const freq = new Map<number, number>()
 
@@ -14,4 +18,10 @@ export function findCenter(edges: number[][]): number {
   }
 
   return -1
+}
+
+function findCenter2(edges: number[][]): number {
+  return edges[0][0] === edges[1][0] || edges[0][0] === edges[1][1]
+    ? edges[0][0]
+    : edges[0][1]
 }
